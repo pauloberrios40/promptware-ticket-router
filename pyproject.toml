@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptware-ticket-router"
+version = "0.1.0"
+description = "Ejemplo de ingeniería de software aplicada a prompts"
+requires-python = ">=3.11"
+dependencies = [
+  "jinja2>=3.1.0",
+  "pyyaml>=6.0.0",
+  "jsonschema>=4.0.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "openai>=1.0.0"]
+
+# Solo `app` es paquete Python; `evals` y `prompts` son datos.
+[tool.setuptools.packages.find]
+include = ["app*"]

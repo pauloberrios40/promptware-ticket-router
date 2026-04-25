@@ -1,0 +1,30 @@
+[
+  {
+    "id": "payments-duplicated-charge",
+    "ticket_text": "El cliente indica que el cobro se duplicó después de reintentar el pago con tarjeta.",
+    "customer_tier": "enterprise",
+    "expected_queue": "payments",
+    "min_severity": "high"
+  },
+  {
+    "id": "identity-password-reset",
+    "ticket_text": "No puedo cambiar mi contraseña y el enlace de recuperación expiró.",
+    "customer_tier": "standard",
+    "expected_queue": "identity",
+    "min_severity": "medium"
+  },
+  {
+    "id": "infra-timeout",
+    "ticket_text": "La API responde timeout 504 desde hace 20 minutos en producción.",
+    "customer_tier": "enterprise",
+    "expected_queue": "infra",
+    "min_severity": "critical"
+  },
+  {
+    "id": "billing-invoice",
+    "ticket_text": "Necesito corregir los datos de facturación de la última invoice.",
+    "customer_tier": "standard",
+    "expected_queue": "billing",
+    "min_severity": "low"
+  }
+]

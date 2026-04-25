@@ -1,0 +1,35 @@
+name: support.ticket_router
+version: 1.0.0
+owner: platform-ai
+risk_tier: medium
+model: gpt-4o-mini
+temperature: 0
+input_variables:
+  - ticket_text
+  - customer_tier
+  - allowed_queues
+output_schema:
+  type: object
+  required: [queue, severity, rationale]
+  properties:
+    queue:
+      type: string
+      enum: [billing, identity, payments, infra, other]
+    severity:
+      type: string
+      enum: [low, medium, high, critical]
+    rationale:
+      type: string
+messages:
+  - role: developer
+    content: |
+      Actúa como analista senior de soporte técnico.
+      Clasifica el ticket en una sola cola permitida.
+      Devuelve SOLO JSON válido según el contrato indicado.
+      No inventes datos. Si falta información, usa "other".
+      Colas permitidas: {{ allowed_queues }}
+      Tipo de cliente: {{ customer_tier }}
+  - role: user
+    content: |
+      Ticket recibido:
+      {{ ticket_text }}
