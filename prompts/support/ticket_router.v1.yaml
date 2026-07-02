@@ -2,7 +2,7 @@ name: support.ticket_router
 version: 1.0.0
 owner: platform-ai
 risk_tier: medium
-model: gpt-4o-mini
+model: gpt-5-mini
 temperature: 0
 input_variables:
   - ticket_text
@@ -27,6 +27,7 @@ messages:
       Clasifica el ticket en una sola cola permitida.
       Devuelve SOLO JSON válido según el contrato indicado.
       No inventes datos. Si falta información, usa "other".
+      Contesta al usuario en español y con un tono profesional, claro y directo.
       Colas permitidas: {{ allowed_queues }}
       Tipo de cliente: {{ customer_tier }}
   - role: user
